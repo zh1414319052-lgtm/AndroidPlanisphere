@@ -1,62 +1,249 @@
 <resources>
 
-    <style name="AppThemeLight" parent="Theme.AppCompat.Light">
+    <!-- Style D Light: Vintage Celestial Atlas (Warm Archival Parchment & Prussian Blue) -->
+    <style name="AppThemeLight" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="gridAz">@color/colorGray</item>
-        <item name="star">@color/colorBlack</item>
-        <item name="starText">@color/colorDarkGray</item>
-        <item name="gridEq">@color/colorOrange</item>
-        <item name="horizon">@color/colorDarkGreen</item>
-        <item name="equator">@color/colorBlue</item>
-        <item name="ecliptic">@color/colorRed</item>
-        <item name="const_lines">@color/colorLightBlue</item>
-        <item name="const_bounds">@color/colorLightGray</item>
-        <item name="infotext">@color/colorDarkGray</item>
-        <item name="planet">@color/colorBlack</item>
-        <item name="planetText">@color/colorDarkGray</item>
+        <item name="colorPrimary">@color/atlasLightAccent</item>
+        <item name="colorPrimaryDark">@color/atlasLightPageBg</item>
+        <item name="colorPrimaryVariant">@color/atlasLightPlateBg</item>
+        <item name="colorSecondary">@color/atlasLightAccent</item>
+        <item name="colorAccent">@color/atlasLightAccent</item>
+        <item name="colorControlNormal">@color/atlasLightInkPrimary</item>
+        <item name="colorControlActivated">@color/atlasLightAccent</item>
+        <item name="android:windowBackground">@color/atlasLightPageBg</item>
+        <item name="android:colorBackground">@color/atlasLightPageBg</item>
+        <item name="android:statusBarColor">@color/atlasLightPageBg</item>
+        <item name="android:navigationBarColor">@color/atlasLightPageBg</item>
+        <item name="android:textColorPrimary">@color/atlasLightInkPrimary</item>
+        <item name="android:textColorSecondary">@color/atlasLightInkSecondary</item>
+        <item name="android:textColorLink">@color/atlasLightAccent</item>
+        <item name="alertDialogTheme">@style/AtlasAlertDialogLight</item>
+        <item name="android:alertDialogTheme">@style/AtlasAlertDialogLight</item>
+
+        <!-- Atlas Semantic Tokens -->
+        <item name="atlasPageBg">@color/atlasLightPageBg</item>
+        <item name="atlasSurfaceCard">@color/atlasLightSurfaceCard</item>
+        <item name="atlasSurfaceSubtle">@color/atlasLightSurfaceSubtle</item>
+        <item name="atlasHairline">@color/atlasLightHairline</item>
+        <item name="atlasDoubleRule">@color/atlasLightDoubleRule</item>
+        <item name="atlasInkPrimary">@color/atlasLightInkPrimary</item>
+        <item name="atlasInkSecondary">@color/atlasLightInkSecondary</item>
+        <item name="atlasAccent">@color/atlasLightAccent</item>
+        <item name="atlasAccentSoft">@color/atlasLightAccentSoft</item>
+        <item name="atlasAccentInk">@color/atlasLightAccentInk</item>
+        <item name="atlasGold">@color/atlasLightGold</item>
+        <item name="atlasPlateBg">@color/atlasLightPlateBg</item>
+        <item name="atlasPlateBgCenter">@color/atlasLightPlateBgCenter</item>
+        <item name="atlasBezelBg">@color/atlasLightBezelBg</item>
+        <item name="atlasBezelStroke">@color/atlasLightBezelStroke</item>
+        <item name="atlasBezelText">@color/atlasLightBezelText</item>
+        <item name="atlasPlateHeroBg">@color/atlasLightPlateHeroBg</item>
+        <item name="atlasPlateHeroText">@color/atlasLightPlateHeroText</item>
+        <item name="atlasPlateHeroSub">@color/atlasLightPlateHeroSub</item>
+
+        <!-- Sky Chart Attributes (Luminous on Prussian Blue Plate) -->
+        <item name="gridAz">@color/atlasLightGridAz</item>
+        <item name="star">@color/atlasLightStar</item>
+        <item name="starText">@color/atlasLightStarText</item>
+        <item name="gridEq">@color/atlasLightGridEq</item>
+        <item name="horizon">@color/atlasLightHorizon</item>
+        <item name="equator">@color/atlasLightEquator</item>
+        <item name="ecliptic">@color/atlasLightEcliptic</item>
+        <item name="const_lines">@color/atlasLightConstLines</item>
+        <item name="const_bounds">@color/atlasLightConstBounds</item>
+        <item name="infotext">@color/atlasLightInkSecondary</item>
+        <item name="planet">@color/atlasLightPlanet</item>
+        <item name="planetText">@color/atlasLightPlanetText</item>
+        <item name="dso">@color/atlasLightDso</item>
+        <item name="highlight">@color/atlasLightAccent</item>
+        <item name="panelBackground">@color/atlasLightSurfaceCard</item>
     </style>
 
-    <style name="AppThemeDark" parent="Theme.AppCompat">
+    <!-- Style D Dark: Nocturnal Prussian Lithograph -->
+    <style name="AppThemeDark" parent="Theme.MaterialComponents.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="gridAz">@color/colorLightBlue</item>
-        <item name="star">@color/colorYellow</item>
-        <item name="starText">@color/colorLightGray</item>
-        <item name="gridEq">@color/colorOrange</item>
-        <item name="horizon">@color/colorGreen</item>
-        <item name="equator">@color/colorCyan</item>
-        <item name="ecliptic">@color/colorRed</item>
-        <item name="const_lines">@color/colorGray</item>
-        <item name="const_bounds">@color/colorDarkGray</item>
-        <item name="infotext">@color/colorLightGray</item>
-        <item name="planet">@color/colorYellow</item>
-        <item name="planetText">@color/colorLightGray</item>
-        <item name="android:windowBackground">@color/colorDarkBlue</item>
+        <item name="colorPrimary">@color/atlasDarkAccent</item>
+        <item name="colorPrimaryDark">@color/atlasDarkPageBg</item>
+        <item name="colorPrimaryVariant">@color/atlasDarkPlateBg</item>
+        <item name="colorSecondary">@color/atlasDarkAccent</item>
+        <item name="colorAccent">@color/atlasDarkAccent</item>
+        <item name="colorControlNormal">@color/atlasDarkInkPrimary</item>
+        <item name="colorControlActivated">@color/atlasDarkAccent</item>
+        <item name="android:windowBackground">@color/atlasDarkPageBg</item>
+        <item name="android:colorBackground">@color/atlasDarkPageBg</item>
+        <item name="android:statusBarColor">@color/atlasDarkPageBg</item>
+        <item name="android:navigationBarColor">@color/atlasDarkPageBg</item>
+        <item name="android:textColorPrimary">@color/atlasDarkInkPrimary</item>
+        <item name="android:textColorSecondary">@color/atlasDarkInkSecondary</item>
+        <item name="android:textColorLink">@color/atlasDarkGold</item>
+        <item name="alertDialogTheme">@style/AtlasAlertDialogDark</item>
+        <item name="android:alertDialogTheme">@style/AtlasAlertDialogDark</item>
+
+        <!-- Atlas Semantic Tokens -->
+        <item name="atlasPageBg">@color/atlasDarkPageBg</item>
+        <item name="atlasSurfaceCard">@color/atlasDarkSurfaceCard</item>
+        <item name="atlasSurfaceSubtle">@color/atlasDarkSurfaceSubtle</item>
+        <item name="atlasHairline">@color/atlasDarkHairline</item>
+        <item name="atlasDoubleRule">@color/atlasDarkDoubleRule</item>
+        <item name="atlasInkPrimary">@color/atlasDarkInkPrimary</item>
+        <item name="atlasInkSecondary">@color/atlasDarkInkSecondary</item>
+        <item name="atlasAccent">@color/atlasDarkAccent</item>
+        <item name="atlasAccentSoft">@color/atlasDarkAccentSoft</item>
+        <item name="atlasAccentInk">@color/atlasDarkAccentInk</item>
+        <item name="atlasGold">@color/atlasDarkGold</item>
+        <item name="atlasPlateBg">@color/atlasDarkPlateBg</item>
+        <item name="atlasPlateBgCenter">@color/atlasDarkPlateBgCenter</item>
+        <item name="atlasBezelBg">@color/atlasDarkBezelBg</item>
+        <item name="atlasBezelStroke">@color/atlasDarkBezelStroke</item>
+        <item name="atlasBezelText">@color/atlasDarkBezelText</item>
+        <item name="atlasPlateHeroBg">@color/atlasDarkPlateHeroBg</item>
+        <item name="atlasPlateHeroText">@color/atlasDarkPlateHeroText</item>
+        <item name="atlasPlateHeroSub">@color/atlasDarkPlateHeroSub</item>
+
+        <!-- Sky Chart Attributes -->
+        <item name="gridAz">@color/atlasDarkGridAz</item>
+        <item name="star">@color/atlasDarkStar</item>
+        <item name="starText">@color/atlasDarkStarText</item>
+        <item name="gridEq">@color/atlasDarkGridEq</item>
+        <item name="horizon">@color/atlasDarkHorizon</item>
+        <item name="equator">@color/atlasDarkEquator</item>
+        <item name="ecliptic">@color/atlasDarkEcliptic</item>
+        <item name="const_lines">@color/atlasDarkConstLines</item>
+        <item name="const_bounds">@color/atlasDarkConstBounds</item>
+        <item name="infotext">@color/atlasDarkInkSecondary</item>
+        <item name="planet">@color/atlasDarkPlanet</item>
+        <item name="planetText">@color/atlasDarkPlanetText</item>
+        <item name="dso">@color/atlasDarkDso</item>
+        <item name="highlight">@color/atlasDarkAccent</item>
+        <item name="panelBackground">@color/atlasDarkSurfaceCard</item>
     </style>
 
-    <style name="AppThemeNight" parent="Theme.AppCompat">
+    <!-- Style D Night Red: Calibrated Dark-Adaptation Red -->
+    <style name="AppThemeNight" parent="Theme.MaterialComponents.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="gridAz">@color/colorLightRed</item>
-        <item name="star">@color/colorRed</item>
-        <item name="starText">@color/colorDarkRed</item>
-        <item name="gridEq">@color/colorDarkRed</item>
-        <item name="horizon">@color/colorLightRed</item>
-        <item name="equator">@color/colorRed</item>
-        <item name="ecliptic">@color/colorRed</item>
-        <item name="const_lines">@color/colorDarkRed</item>
-        <item name="const_bounds">@color/colorVeryDarkRed</item>
-        <item name="infotext">@color/colorDarkRed</item>
-        <item name="planet">@color/colorRed</item>
-        <item name="planetText">@color/colorDarkRed</item>
-        <item name="android:windowBackground">@color/colorBlack</item>
+        <item name="colorPrimary">@color/atlasNightAccent</item>
+        <item name="colorPrimaryDark">@color/atlasNightPageBg</item>
+        <item name="colorPrimaryVariant">@color/atlasNightPlateBg</item>
+        <item name="colorSecondary">@color/atlasNightAccent</item>
+        <item name="colorAccent">@color/atlasNightAccent</item>
+        <item name="colorControlNormal">@color/atlasNightInkPrimary</item>
+        <item name="colorControlActivated">@color/atlasNightAccent</item>
+        <item name="android:windowBackground">@color/atlasNightPageBg</item>
+        <item name="android:colorBackground">@color/atlasNightPageBg</item>
+        <item name="android:statusBarColor">@color/atlasNightPageBg</item>
+        <item name="android:navigationBarColor">@color/atlasNightPageBg</item>
+        <item name="android:popupBackground">@color/atlasNightSurfaceCard</item>
+        <item name="android:panelBackground">@color/atlasNightSurfaceCard</item>
+        <item name="android:textColorLink">@color/atlasNightAccent</item>
+        <item name="android:textColor">@color/atlasNightInkPrimary</item>
+        <item name="android:textColorPrimary">@color/atlasNightInkPrimary</item>
+        <item name="android:textColorSecondary">@color/atlasNightInkSecondary</item>
+        <item name="android:textColorHint">@color/atlasNightInkSecondary</item>
+        <item name="android:textColorPrimaryDisableOnly">@color/atlasNightInkSecondary</item>
+        <item name="android:textColorAlertDialogListItem">@color/atlasNightInkPrimary</item>
+        <item name="alertDialogTheme">@style/AtlasAlertDialogNight</item>
+        <item name="android:alertDialogTheme">@style/AtlasAlertDialogNight</item>
 
-        <item name="android:textColorLink">@color/colorLightRed</item>
-        <item name="android:textColor">@color/colorLightRed</item>
-        <item name="android:textColorPrimary">@color/colorLightRed</item>
-        <item name="android:textColorPrimaryDisableOnly">@color/colorLightRed</item>
-        <item name="android:textColorAlertDialogListItem">@color/colorLightRed</item>
+        <!-- Atlas Semantic Tokens -->
+        <item name="atlasPageBg">@color/atlasNightPageBg</item>
+        <item name="atlasSurfaceCard">@color/atlasNightSurfaceCard</item>
+        <item name="atlasSurfaceSubtle">@color/atlasNightSurfaceSubtle</item>
+        <item name="atlasHairline">@color/atlasNightHairline</item>
+        <item name="atlasDoubleRule">@color/atlasNightDoubleRule</item>
+        <item name="atlasInkPrimary">@color/atlasNightInkPrimary</item>
+        <item name="atlasInkSecondary">@color/atlasNightInkSecondary</item>
+        <item name="atlasAccent">@color/atlasNightAccent</item>
+        <item name="atlasAccentSoft">@color/atlasNightAccentSoft</item>
+        <item name="atlasAccentInk">@color/atlasNightAccentInk</item>
+        <item name="atlasGold">@color/atlasNightGold</item>
+        <item name="atlasPlateBg">@color/atlasNightPlateBg</item>
+        <item name="atlasPlateBgCenter">@color/atlasNightPlateBgCenter</item>
+        <item name="atlasBezelBg">@color/atlasNightBezelBg</item>
+        <item name="atlasBezelStroke">@color/atlasNightBezelStroke</item>
+        <item name="atlasBezelText">@color/atlasNightBezelText</item>
+        <item name="atlasPlateHeroBg">@color/atlasNightPlateHeroBg</item>
+        <item name="atlasPlateHeroText">@color/atlasNightPlateHeroText</item>
+        <item name="atlasPlateHeroSub">@color/atlasNightPlateHeroSub</item>
+
+        <!-- Sky Chart Attributes -->
+        <item name="gridAz">@color/atlasNightGridAz</item>
+        <item name="star">@color/atlasNightStar</item>
+        <item name="starText">@color/atlasNightStarText</item>
+        <item name="gridEq">@color/atlasNightGridEq</item>
+        <item name="horizon">@color/atlasNightHorizon</item>
+        <item name="equator">@color/atlasNightEquator</item>
+        <item name="ecliptic">@color/atlasNightEcliptic</item>
+        <item name="const_lines">@color/atlasNightConstLines</item>
+        <item name="const_bounds">@color/atlasNightConstBounds</item>
+        <item name="infotext">@color/atlasNightInkSecondary</item>
+        <item name="planet">@color/atlasNightPlanet</item>
+        <item name="planetText">@color/atlasNightPlanetText</item>
+        <item name="dso">@color/atlasNightDso</item>
+        <item name="highlight">@color/atlasNightAccent</item>
+        <item name="panelBackground">@color/atlasNightSurfaceCard</item>
+    </style>
+
+    <!-- Archival AlertDialog Overlays -->
+    <style name="AtlasAlertDialogLight" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:background">@color/atlasLightSurfaceCard</item>
+        <item name="android:windowBackground">@drawable/bg_atlas_dialog_window</item>
+        <item name="colorPrimary">@color/atlasLightAccent</item>
+        <item name="colorAccent">@color/atlasLightAccent</item>
+        <item name="android:textColorPrimary">@color/atlasLightInkPrimary</item>
+        <item name="android:textColorSecondary">@color/atlasLightInkSecondary</item>
+        <item name="buttonBarPositiveButtonStyle">@style/AtlasDialogButtonPositive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/AtlasDialogButtonNegative</item>
+        <item name="buttonBarNeutralButtonStyle">@style/AtlasDialogButtonNegative</item>
+    </style>
+
+    <style name="AtlasAlertDialogDark" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:background">@color/atlasDarkSurfaceCard</item>
+        <item name="android:windowBackground">@drawable/bg_atlas_dialog_window</item>
+        <item name="colorPrimary">@color/atlasDarkAccent</item>
+        <item name="colorAccent">@color/atlasDarkAccent</item>
+        <item name="android:textColorPrimary">@color/atlasDarkInkPrimary</item>
+        <item name="android:textColorSecondary">@color/atlasDarkInkSecondary</item>
+        <item name="buttonBarPositiveButtonStyle">@style/AtlasDialogButtonPositive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/AtlasDialogButtonNegative</item>
+        <item name="buttonBarNeutralButtonStyle">@style/AtlasDialogButtonNegative</item>
+    </style>
+
+    <style name="AtlasAlertDialogNight" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:background">@color/atlasNightSurfaceCard</item>
+        <item name="android:windowBackground">@drawable/bg_atlas_dialog_window</item>
+        <item name="colorPrimary">@color/atlasNightAccent</item>
+        <item name="colorAccent">@color/atlasNightAccent</item>
+        <item name="android:textColorPrimary">@color/atlasNightInkPrimary</item>
+        <item name="android:textColorSecondary">@color/atlasNightInkSecondary</item>
+        <item name="android:textColorAlertDialogListItem">@color/atlasNightInkPrimary</item>
+        <item name="buttonBarPositiveButtonStyle">@style/AtlasDialogButtonPositive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/AtlasDialogButtonNegative</item>
+        <item name="buttonBarNeutralButtonStyle">@style/AtlasDialogButtonNegative</item>
+    </style>
+
+    <style name="AtlasDialogButtonPositive" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/atlasAccent</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AtlasDialogButtonNegative" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/atlasInkSecondary</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Bottom Sheet Dialog Theme Overlay -->
+    <style name="AtlasBottomSheetDialog" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/AtlasBottomSheetModal</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+    <style name="AtlasBottomSheetModal" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
     </style>
 
 </resources>

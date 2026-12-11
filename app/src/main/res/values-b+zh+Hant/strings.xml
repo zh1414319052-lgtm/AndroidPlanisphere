@@ -1,0 +1,348 @@
+<resources>
+    <string name="app_name">星座盘</string>
+    <string name="action_search">搜索天体</string>
+    <string name="action_tonight">今晚天象</string>
+    <string name="action_time_bar">快捷时间条</string>
+    <string name="action_compass">罗盘跟随</string>
+    <string name="action_time">日期与时间</string>
+    <string name="action_location">观测位置</string>
+    <string name="action_about">关于</string>
+    <string name="action_magnitude">最大视星等</string>
+    <string name="action_theme">主题</string>
+    <string name="action_settings">设置</string>
+    <string name="display_options">显示选项</string>
+    <string name="theme">主题</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="max_magnitude">最大视星等 (mag)</string>
+    <string name="set_to_now">设为当前时间</string>
+    <string name="loc_src_gps">GPS 定位</string>
+    <string name="loc_src_fixed">固定经纬度</string>
+    <string name="location_src">位置来源：</string>
+    <string name="location_url">坐标链接：</string>
+    <string name="gps_status">GPS 状态：</string>
+    <string name="gps_fix_time">定位时间：</string>
+    <string name="gps_status_unknown">未知</string>
+    <string name="gps_status_nopermission">未授予权限</string>
+    <string name="gps_status_disabled">已关闭</string>
+    <string name="gps_status_waiting">等待定位</string>
+    <string name="gps_status_received">已获取</string>
+    <string name="gps_no_permission">应用未获得定位权限，当前使用上次已知位置。</string>
+    <string name="gps_disabled">设备未开启 GPS 定位服务，当前使用上次已知位置。</string>
+    <string name="gps_waiting">正在等待 GPS 定位，当前使用上次已知位置。</string>
+    <string name="gps_received">已获取 GPS 位置</string>
+    <string name="gps_received_new">已更新 GPS 位置</string>
+    <string name="latitude">纬度 (-90..90)：</string>
+    <string name="longitude">经度 (-180..180)：</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_night">夜间红光</string>
+    <string name="horizon">地平线</string>
+    <string name="equator">天球赤道</string>
+    <string name="ecliptic">黄道</string>
+    <string name="azimuthal_grid">地平坐标网格</string>
+    <string name="equatorial_grid">赤道坐标网格</string>
+    <string name="constellation_lines">星座连线</string>
+    <string name="constellation_boundaries">星座边界</string>
+    <string name="constellation_names">星座名称</string>
+    <string name="solar_system">太阳系天体</string>
+    <string name="solar_names">太阳系天体名称</string>
+    <string name="stars">恒星</string>
+    <string name="sun">太阳</string>
+    <string name="moon">月亮</string>
+    <string name="planet_mercury">水星</string>
+    <string name="planet_venus">金星</string>
+    <string name="planet_earth">地球</string>
+    <string name="planet_mars">火星</string>
+    <string name="planet_jupiter">木星</string>
+    <string name="planet_saturn">土星</string>
+    <string name="planet_uranus">天王星</string>
+    <string name="planet_neptune">海王星</string>
+    <string name="const_language">星座名称语言：</string>
+    <string name="lang_abr">缩写</string>
+    <string name="lang_latin">拉丁文</string>
+    <string name="lang_sysdefault">跟随系统语言</string>
+    <string name="lang_english">英文</string>
+    <string name="lang_german">德文</string>
+    <string name="lang_chinese">简体中文</string>
+    <string name="lang_spanish">西班牙文</string>
+    <string name="lang_norwegian">挪威文</string>
+    <string name="lang_french">法文</string>
+    <string name="lang_italian">意大利文</string>
+    <string name="lang_russian">俄文</string>
+    <string name="keep_screen_on">保持屏幕常亮</string>
+    <string name="time_auto_update">按当前时间实时更新星图</string>
+    <string name="direction_n">北</string>
+    <string name="direction_e">东</string>
+    <string name="direction_s">南</string>
+    <string name="direction_w">西</string>
+    <string name="direction_ne">东北</string>
+    <string name="direction_nw">西北</string>
+    <string name="direction_se">东南</string>
+    <string name="direction_sw">西南</string>
+    <string name="heading_badge">朝向 %1$d° %2$s</string>
+    <string name="objects_nearby">附近天体</string>
+    <string name="objects_nearby_empty">该位置附近暂无可见天体。</string>
+    <string name="azimuth">方位角</string>
+    <string name="elevation">高度角</string>
+    <string name="type">类型</string>
+    <string name="apparent_magnitude">视星等</string>
+    <string name="RA">赤经</string>
+    <string name="DEC">赤纬</string>
+    <string name="helio_ecliptic_lat">日心黄纬</string>
+    <string name="helio_ecliptic_lon">日心黄经</string>
+    <string name="distance_sun">距太阳距离</string>
+    <string name="geo_ecliptic_lat">地心黄纬</string>
+    <string name="geo_ecliptic_lon">地心黄经</string>
+    <string name="distance_earth">距地球距离</string>
+    <string name="star">恒星</string>
+    <string name="planet">行星</string>
+    <string name="unknown">未知</string>
+    <string name="onlyVisiblePlanets">仅显示可见行星</string>
+    <string name="rise">升起（本地时间）</string>
+    <string name="riseUtc">升起（UTC）</string>
+    <string name="set">落下（本地时间）</string>
+    <string name="setUtc">落下（UTC）</string>
+    <string name="astroDawn">天文晨光始</string>
+    <string name="nauticalDawn">航海晨光始</string>
+    <string name="civilDawn">民用晨光始</string>
+    <string name="civilDusk">民用昏影终</string>
+    <string name="nauticalDusk">航海昏影终</string>
+    <string name="astroDusk">天文昏影终</string>
+    <string name="phase">相位</string>
+    <string name="textScalingFactor">文字缩放比例：</string>
+    <string name="brightStarCatalogue">亮星星表编号</string>
+    <string name="bayerFlamsteed">拜耳/佛兰斯蒂德编号</string>
+    <string name="starNames">恒星名称</string>
+    <string name="previousFullMoon">上一次满月</string>
+    <string name="previousNewMoon">上一次新月</string>
+    <string name="nextFullMoon">下一次满月</string>
+    <string name="nextNewMoon">下一次新月</string>
+    <string name="adjustTimeVolume">使用音量键调整时间</string>
+    <string name="viewDirection">观测朝向（0° 南；90° 东；180° 北）：</string>
+    <string name="init_failed_title">%1$s 启动失败</string>
+    <string name="init_failed_message">初始化异常：%1$s</string>
+    <string name="volume_time_toast_on">%1$s\n%2$s 小时；自动更新：开</string>
+    <string name="volume_time_toast_off">%1$s\n%2$s 小时；自动更新：关</string>
+    <string name="error_invalid_latitude">请输入 -90 至 90 之间的有效纬度。</string>
+    <string name="error_invalid_longitude">请输入 -180 至 180 之间的有效经度。</string>
+    <string name="error_invalid_font_scale">请输入 0.5 至 4.0 之间的文字缩放比例。</string>
+    <string name="error_invalid_view_direction">请输入整数形式的观测朝向角度。</string>
+    <string name="error_open_link_failed">无法打开链接：未找到可用的外部应用。</string>
+    <string name="haoke_tools_link_label">浩科工具站</string>
+    <string name="gps_permission_denied">未授予定位权限，将继续使用上次已知或固定位置。</string>
+    <string name="star_colors">恒星真实色温</string>
+    <string name="dso_messier">深空天体（梅西耶 M1–M110）</string>
+    <string name="dso_names">深空天体名称</string>
+    <string name="dso_type_galaxy">星系</string>
+    <string name="dso_type_open_cluster">疏散星团</string>
+    <string name="dso_type_globular_cluster">球状星团</string>
+    <string name="dso_type_nebula">弥漫星云</string>
+    <string name="dso_type_planetary_nebula">行星状星云</string>
+    <string name="dso_type_supernova_remnant">超新星遗迹</string>
+    <string name="dso_type_other">深空天体</string>
+    <string name="messier_id">梅西耶编号</string>
+    <string name="spectral_type">光谱型</string>
+    <string name="distance_light_years">距地约略距离</string>
+    <string name="distance_ly_value">%1$.1f 光年</string>
+    <string name="moon_phase_new">新月</string>
+    <string name="moon_phase_waxing_crescent">蛾眉月</string>
+    <string name="moon_phase_first_quarter">上弦月</string>
+    <string name="moon_phase_waxing_gibbous">盈凸月</string>
+    <string name="moon_phase_full">满月</string>
+    <string name="moon_phase_waning_gibbous">亏凸月</string>
+    <string name="moon_phase_last_quarter">下弦月</string>
+    <string name="moon_phase_waning_crescent">残月</string>
+    <string name="search_hint">搜索恒星、行星、星座、M31 等…</string>
+    <string name="search_tip">单击定位高亮 · 长按直接查看天体详情</string>
+    <string name="search_no_results">未找到匹配的离线天体或星座。</string>
+    <string name="search_type_constellation">星座</string>
+    <string name="search_above_horizon">高度角 %1$.0f°（地平以上）</string>
+    <string name="search_below_horizon">高度角 %1$.0f°（地平以下）</string>
+    <string name="locate_toast_visible">%1$s · 方位 %2$.0f°  高度 %3$.0f°</string>
+    <string name="locate_toast_below">%1$s · 方位 %2$.0f°  高度 %3$.0f°（当前在地平线以下）</string>
+    <string name="tonight_section_sun">太阳与天文黑夜</string>
+    <string name="tonight_section_moon">月亮状态</string>
+    <string name="tonight_section_planets">太阳系行星（点击可定位）</string>
+    <string name="tonight_section_messier">当前高空精选梅西耶深空天体</string>
+    <string name="tonight_none_above_horizon">当前暂无高度角 10° 以上的梅西耶天体。</string>
+    <string name="tonight_sun_rise_set">日出与日落</string>
+    <string name="tonight_astro_darkness">天文黑夜窗口</string>
+    <string name="quick_time_now">回到现在</string>
+    <string name="quick_time_minus_day">-1天</string>
+    <string name="quick_time_minus_hour">-1时</string>
+    <string name="quick_time_plus_hour">+1时</string>
+    <string name="quick_time_plus_day">+1天</string>
+    <string name="quick_time_mode_live">实时</string>
+    <string name="quick_time_mode_fixed">固定</string>
+    <string name="compass_unavailable">当前设备缺少方向/磁力传感器，无法开启罗盘跟随。</string>
+    <string name="compass_enabled_toast">已开启罗盘跟随</string>
+    <string name="compass_disabled_toast">已关闭罗盘跟随</string>
+    <string name="magnitude_scale_hint">0.0 mag 最亮 · 8.5 mag 最暗（支持 0.1 等精细调节）</string>
+    <string name="mag_preset_city">3.5\n城市</string>
+    <string name="mag_preset_suburb">5.0\n郊区</string>
+    <string name="mag_preset_dark">6.0\n暗夜</string>
+    <string name="mag_preset_scope">8.0\n望远镜</string>
+    <string name="location_pick_city">城市 / 收藏</string>
+    <string name="location_save_favorite">收藏位置</string>
+    <string name="city_search_hint">搜索城市、地区或暗夜观测站…</string>
+    <string name="city_favorite_delete_tip">点击一键填入经纬度 · 长按 ★ 收藏项可删除</string>
+    <string name="favorite_name_hint">输入观测点名称（如：家里阳台、露营地）</string>
+    <string name="favorite_saved">已收藏观测点：%1$s</string>
+    <string name="favorite_removed">已删除收藏：%1$s</string>
+    <string name="error_empty_favorite_name">请输入观测点名称。</string>
+
+    <string name="about_text"><![CDATA[
+<h1>星座盘 (Planisphere)</h1>
+
+这是一款简洁、离线的星图应用，可显示太阳、月亮、恒星、星座与太阳系行星的位置。
+
+<h2>使用说明</h2>
+星图展示观测者头顶上方的星空。外圈刻度环表示地平线，位于圆盘内的天体才在地平线以上；圆圈中心为天顶，即观测者头顶正上方。<br/>
+图中的东西方向与地面地图相反，因为星图对应的是仰望天空的视角：想象平躺仰望夜空，当双脚朝南时，右侧为西、左侧为东。实地观星时，可旋转设备使当前面向的方向位于屏幕下方。<br/>
+双指捏合可围绕手指中心缩放星图，双指旋转可直接调整观测朝向（也可点击工具栏 <em>罗盘跟随</em> 自动对齐方向），双击一键重置视角并清除定位圈，单击显示或隐藏顶部工具栏，长按可查看该位置附近的天体列表与详细参数。工具栏还提供离线 <em>搜索天体</em>、<em>今晚天象</em> 速览与可折叠的 <em>快捷时间条</em>（支持时间滑块与延时演示播放）。
+
+<h2>显示选项</h2>
+在菜单的 <em>显示选项</em> 中，可按需开启或隐藏以下星图元素：
+<ul>
+  <li>地平线（含东南西北方位标识）</li>
+  <li>天球赤道</li>
+  <li>黄道</li>
+  <li>地平坐标网格</li>
+  <li>赤道坐标网格</li>
+  <li>星座连线</li>
+  <li>星座边界</li>
+  <li>星座名称（可在 <em>设置</em> 中切换语言）</li>
+  <li>太阳系天体（太阳、月亮与行星）</li>
+  <li>太阳系天体名称</li>
+  <li>恒星（可选开启 B-V 光谱真实色温，支持中文亮星名）</li>
+  <li>恒星名称</li>
+  <li>深空天体（内置全部 110 个梅西耶天体 M1–M110）与名称</li>
+</ul>
+
+<h2>日期与时间</h2>
+在菜单的 <em>日期与时间</em> 中，可选择按当前时间实时更新星图，或取消勾选后指定固定日期与时间（重启后自动保留已选定时间）。此处显示与设置的时间均为系统当前时区的本地时间。
+
+<h2>最大视星等</h2>
+在菜单的 <em>最大视星等</em> 中，可设置星图显示天体的最暗亮度上限，视星等数值大于该上限的较暗天体将不显示（单位 mag）。<br/>
+（0 mag 非常明亮；8 mag 非常暗弱）
+
+<h2>观测位置</h2>
+在菜单的 <em>观测位置</em> 中，可选择 <em>固定经纬度</em> 或 <em>GPS 定位</em>。选择 <em>固定经纬度</em> 时，北纬与东经为正值，南纬与西经为负值。<br/>
+选择 <em>GPS 定位</em> 时，应用会请求设备定位权限并从系统获取位置；在获取到新定位前，将暂时沿用上次已知位置。
+
+<h2>顶部信息栏</h2>
+屏幕上方信息栏展示当前星图的关键状态，例如：
+<pre>2026-10-06  20:16 Asia/Shanghai  12:16 UTC  40.00; 116.00 GPS: 0  Mag: 6</pre>
+各字段含义如下：
+<dl>
+  <dt><tt>2026-10-06 20:16</tt></dt>
+  <dd>当前计算的本地日期与时间。</dd>
+  <dt><tt>Asia/Shanghai</tt></dt>
+  <dd>本地时间使用的系统时区。</dd>
+  <dt><tt>12:16 UTC</tt></dt>
+  <dd>对应的协调世界时（UTC）。</dd>
+  <dt><tt>40.00; 116.00</tt></dt>
+  <dd>观测点的纬度与经度（北纬、东经为正）。</dd>
+  <dt><tt>GPS: 1 / 0</tt></dt>
+  <dd><em>GPS: 1</em> 表示已获取设备 GPS 定位；<em>GPS: 0</em> 表示尚未获取 GPS 定位或当前使用固定经纬度。</dd>
+  <dt><tt>Mag: 6</tt></dt>
+  <dd>当前设置的最大视星等上限（mag）。</dd>
+</dl>
+
+<h2>天体详情</h2>
+长按星图任意位置会列出该点附近已显示的天体，并按距离由近及远排序。点击条目可查看方位角、高度角、视星等、赤经赤纬、本地及 UTC 升降时间、距离、相位及满月/新月日期等信息。
+
+<h2>法律与版本说明</h2>
+
+星座盘 (Planisphere) 版本：{VERSION}
+<br/>
+基于 Planisphere (tengel/AndroidPlanisphere) 开源项目，浩科社区体验优化版本（2026-12-11 修改）。
+<br/><br/>
+上游项目地址：<a href="https://github.com/tengel/AndroidPlanisphere">https://github.com/tengel/AndroidPlanisphere</a>
+<br/>
+浩科工具站：<a href="https://haoke.org">https://haoke.org</a>
+<br/>
+
+<h3>隐私说明</h3>
+本应用仅在本地使用您的位置信息计算星空布局，星图、搜索与天象计算全程离线运行，不会上传或向第三方共享您的位置，仅在设备本地保存显示选项、设置与更新提醒记录。应用仅在前台启动/恢复或您手动点击 <em>检查浩科版更新</em> 时，向 <code>https://haoke.org</code> 发起单域 HTTPS 请求校验 Ed25519 签名版本清单；不收集账号、设备标识或使用遥测（常规 HTTP 请求的 IP 元数据对服务器可见）。
+
+<h3>开源许可证</h3>
+Copyright (C) 2020 Timo Engel
+<br/><br/>
+本程序是自由软件：您可以根据自由软件基金会发布的 GNU 通用公共许可证第 3 版或（由您选择的）任何更高版本的条款重新分发和/或修改本程序。
+<br/><br/>
+分发本程序是希望它有用，但不附带任何担保；甚至不包含适销性或特定用途适用性的默示担保。详情请参阅 GNU 通用公共许可证：
+<a href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses</a>
+
+<h3>致谢与第三方数据</h3>
+本软件包含以下第三方数据与参考资料：
+<dl>
+<dt>bs_catalog.txt, bs_notes, bs_readme</dt>
+<dd>The Bright Star Catalogue, 5th Revised Ed. (Preliminary Version), Hoffleit D., Warren Jr W.H.
+    (Astronomical Data Center, NSSDC/ADC, 1991)
+    <a href="http://cdsarc.u-strasbg.fr/viz-bin/Cat?V/50">http://cdsarc.u-strasbg.fr/viz-bin/Cat?V/50</a>
+</dd>
+<dt>constellation_lines.dat</dt>
+<dd>Copyright (c) 2005-2020, Marc van der Sluys, <a href="http://hemel.waarnemen.com">http://hemel.waarnemen.com</a>,
+    CC BY-SA 4.0,
+    <a href="https://github.com/hemel-waarnemen-com/Constellation-lines">https://github.com/hemel-waarnemen-com/Constellation-lines</a>
+</dd>
+<dt>constellation_names.txt</dt>
+<dd>The Constellations, International Astronomical Union,
+    <a href="https://www.iau.org/public/themes/constellations/">https://www.iau.org/public/themes/constellations/</a><br/>
+    Wikipedia, Liste der Sternbilder,
+    <a href="https://de.wikipedia.org/wiki/Liste_der_Sternbilder">https://de.wikipedia.org/wiki/Liste_der_Sternbilder</a>
+</dd>
+<dt>star_names.txt</dt>
+<dd>Naming Stars, International Astronomical Union,
+    <a href="https://www.iau.org/public/themes/naming_stars/">https://www.iau.org/public/themes/naming_stars/</a>
+</dd>
+<dt>horizons_jupiter.csv, horizons_neptune.csv, horizons_saturn.csv, horizons_uranus.csv</dt>
+<dd>Jet Propulsion Laboratory, HORIZONS System,
+    <a href="https://ssd.jpl.nasa.gov/?horizons">https://ssd.jpl.nasa.gov/?horizons</a>
+</dd>
+<dt>天文算法参考</dt>
+<dd>Montenbruck O.; Grundlagen der Ephemeridenrechnung; Spektrum Akademischer Verlag, München, 7. Auflage (2005)
+</dd>
+<dt>上游翻译贡献者</dt>
+<dd>sguinetti (es), milouse (fr), FTno (nb), marssi (zh-TW), polito, bonetti (it) and detorxis (ru)</dd>
+</dl>
+    ]]></string>
+
+
+    <string name="action_close">关闭</string>
+    <string name="action_layers_menu">图层与菜单</string>
+    <string name="action_locate_on_chart">在星图定位</string>
+    <string name="action_apply">应用设置</string>
+    <string name="theme_light_atlas">浅色 · 博物志</string>
+    <string name="theme_dark_atlas">深色 · 暗夜</string>
+    <string name="theme_night_atlas">夜间红光</string>
+    <string name="magnitude_sheet_title">最大视星等与显示</string>
+    <string name="magnitude_limit_label">最大视星等上限</string>
+    <string name="section_sky_layers">星图图层开关</string>
+    <string name="section_theme">界面主题</string>
+    <string name="more_display_options">全部 15 项显示选项…</string>
+    <string name="layer_ecliptic_equator">黄道与赤道</string>
+    <string name="layer_dso_short">深空天体 M1–M110</string>
+    <string name="search_catalog_footer">离线检索 · 已收录 9,000+ 亮星、88 星座与 110 个梅西耶天体</string>
+    <string name="badge_above_short">地平以上 %1$.0f°</string>
+    <string name="badge_below_short">地平以下 %1$.0f°</string>
+    <string name="tonight_alt_short">高度 %1$.0f°</string>
+    <string name="menu_sheet_title">星图控制与菜单</string>
+    <string name="search_clear">清空搜索</string>
+    <string name="play_timelapse">播放或暂停星空延时</string>
+    <string name="action_check_updates">检查浩科版更新</string>
+    <string name="update_dialog_title">发现浩科版新版本</string>
+    <string name="update_dialog_version">最新版本：%1$s</string>
+    <string name="update_notes_empty">检测到已签名的浩科新版本，可前往版本页查看并下载。</string>
+    <string name="update_action_download">前往下载</string>
+    <string name="update_action_version_page">查看版本说明页 ›</string>
+    <string name="update_action_later">稍后</string>
+    <string name="update_action_ignore">忽略此版本</string>
+    <string name="update_status_checking">正在检查浩科版更新…</string>
+    <string name="update_status_up_to_date">当前已是最新版本</string>
+    <string name="update_status_incompatible">暂无适配当前设备的浩科版更新</string>
+    <string name="update_status_failed">检查更新失败，请稍后重试</string>
+
+</resources>

@@ -1,17 +1,41 @@
 <resources>
     <declare-styleable name="DrawArea">
-        <attr name="gridAz" format="reference"/>
-        <attr name="gridAzText" format="reference"/>
-        <attr name="star" format="reference"/>
-        <attr name="starText" format="reference"/>
-        <attr name="gridEq" format="reference"/>
-        <attr name="horizon" format="reference"/>
-        <attr name="equator" format="reference"/>
-        <attr name="ecliptic" format="reference"/>
-        <attr name="const_lines" format="reference"/>
-        <attr name="const_bounds" format="reference"/>
-        <attr name="infotext" format="reference"/>
-        <attr name="planet" format="reference"/>
-        <attr name="planetText" format="reference"/>
+        <attr name="gridAz" format="color|reference"/>
+        <attr name="gridAzText" format="color|reference"/>
+        <attr name="star" format="color|reference"/>
+        <attr name="starText" format="color|reference"/>
+        <attr name="gridEq" format="color|reference"/>
+        <attr name="horizon" format="color|reference"/>
+        <attr name="equator" format="color|reference"/>
+        <attr name="ecliptic" format="color|reference"/>
+        <attr name="const_lines" format="color|reference"/>
+        <attr name="const_bounds" format="color|reference"/>
+        <attr name="infotext" format="color|reference"/>
+        <attr name="planet" format="color|reference"/>
+        <attr name="planetText" format="color|reference"/>
+        <attr name="dso" format="color|reference"/>
+        <attr name="highlight" format="reference"/>
+        <attr name="panelBackground" format="reference"/>
+
+        <!-- Style D: Vintage Celestial Atlas semantic tokens -->
+        <attr name="atlasPageBg" format="color|reference"/>
+        <attr name="atlasSurfaceCard" format="color|reference"/>
+        <attr name="atlasSurfaceSubtle" format="color|reference"/>
+        <attr name="atlasHairline" format="color|reference"/>
+        <attr name="atlasDoubleRule" format="color|reference"/>
+        <attr name="atlasInkPrimary" format="color|reference"/>
+        <attr name="atlasInkSecondary" format="color|reference"/>
+        <attr name="atlasAccent" format="color|reference"/>
+        <attr name="atlasAccentSoft" format="color|reference"/>
+        <attr name="atlasAccentInk" format="color|reference"/>
+        <attr name="atlasGold" format="color|reference"/>
+        <attr name="atlasPlateBg" format="color|reference"/>
+        <attr name="atlasPlateBgCenter" format="color|reference"/>
+        <attr name="atlasBezelBg" format="color|reference"/>
+        <attr name="atlasBezelStroke" format="color|reference"/>
+        <attr name="atlasBezelText" format="color|reference"/>
+        <attr name="atlasPlateHeroBg" format="color|reference"/>
+        <attr name="atlasPlateHeroText" format="color|reference"/>
+        <attr name="atlasPlateHeroSub" format="color|reference"/>
     </declare-styleable>
 </resources>

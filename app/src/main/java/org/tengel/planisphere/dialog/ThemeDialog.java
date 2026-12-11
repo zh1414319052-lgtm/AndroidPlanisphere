@@ -22,6 +22,7 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
+import org.tengel.planisphere.AtlasTheme;
 import org.tengel.planisphere.R;
 import org.tengel.planisphere.Settings;
 import androidx.fragment.app.DialogFragment;
@@ -53,6 +54,8 @@ public class ThemeDialog extends DialogFragment
         builder.setTitle(R.string.theme);
         Listener listener = new Listener(this.getActivity());
         builder.setSingleChoiceItems(R.array.themes, Settings.instance().getStyleIndex(), listener);
-        return builder.create();
+        AlertDialog dialog = builder.create();
+        dialog.setOnShowListener(d -> AtlasTheme.styleAlertDialog(requireContext(), dialog));
+        return dialog;
     }
 }

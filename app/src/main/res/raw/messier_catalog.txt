@@ -1,0 +1,112 @@
+# Messier Catalog (M1-M110) - Public Domain astronomical coordinates (J2000)
+# Format: id	ra_hours	dec_deg	mag	type	constellation	name_en	name_zh	wikidata_id
+M1	5.5755	22.0145	8.4	SR	Tau	Crab Nebula	蟹状星云	Q10934
+M2	21.5575	-0.8233	6.5	GC	Aqr	Messier 2	M2 球状星团	Q11160
+M3	13.7032	28.3772	6.2	GC	CVn	Messier 3	M3 球状星团	Q11181
+M4	16.3931	-26.5257	5.6	GC	Sco	Messier 4	M4 球状星团	Q11202
+M5	15.3092	2.0810	5.6	GC	Ser	Messier 5	M5 球状星团	Q11210
+M6	17.6683	-32.2167	4.2	OC	Sco	Butterfly Cluster	蝴蝶星团	Q11216
+M7	17.8975	-34.7933	3.3	OC	Sco	Ptolemy Cluster	托勒密星团	Q11220
+M8	18.0603	-24.3867	6.0	NB	Sgr	Lagoon Nebula	礁湖星云	Q11243
+M9	17.3199	-18.5163	7.7	GC	Oph	Messier 9	M9 球状星团	Q11250
+M10	16.9525	-4.1003	6.6	GC	Oph	Messier 10	M10 球状星团	Q11262
+M11	18.8508	-6.2667	6.3	OC	Sct	Wild Duck Cluster	野鸭星团	Q11268
+M12	16.7873	-1.9485	6.7	GC	Oph	Messier 12	M12 球状星团	Q11273
+M13	16.6949	36.4613	5.8	GC	Her	Hercules Globular Cluster	武仙座球状星团	Q11303
+M14	17.6267	-3.2459	7.6	GC	Oph	Messier 14	M14 球状星团	Q11310
+M15	21.4995	12.1670	6.2	GC	Peg	Pegasus Cluster	飞马座球状星团	Q11329
+M16	18.3133	-13.8167	6.4	NB	Ser	Eagle Nebula	鹰状星云	Q11349
+M17	18.3464	-16.1717	6.0	NB	Sgr	Omega Nebula	欧米茄星云（天鹅星云）	Q11357
+M18	18.3317	-17.1333	7.5	OC	Sgr	Black Swan Cluster	黑天鹅星团	Q11367
+M19	17.0438	-26.2679	6.8	GC	Oph	Messier 19	M19 球状星团	Q11375
+M20	18.0433	-23.0300	6.3	NB	Sgr	Trifid Nebula	三裂星云	Q11377
+M21	18.0767	-22.5000	6.5	OC	Sgr	Webb's Cross	M21 疏散星团	Q11381
+M22	18.6066	-23.9047	5.1	GC	Sgr	Sagittarius Cluster	人马座球状星团	Q11385
+M23	17.9475	-19.0167	6.9	OC	Sgr	Messier 23	M23 疏散星团	Q11387
+M24	18.2817	-18.5500	4.6	OT	Sgr	Sagittarius Star Cloud	人马座恒星云	Q13615
+M25	18.5267	-19.1167	4.6	OC	Sgr	Messier 25	M25 疏散星团	Q13619
+M26	18.7533	-9.3833	8.0	OC	Sct	Messier 26	M26 疏散星团	Q13624
+M27	19.9934	22.7212	7.5	PN	Vul	Dumbbell Nebula	哑铃星云	Q13628
+M28	18.4091	-24.8698	6.8	GC	Sgr	Messier 28	M28 球状星团	Q13634
+M29	20.3983	38.5233	7.1	OC	Cyg	Cooling Tower Cluster	M29 疏散星团	Q13641
+M30	21.6728	-23.1799	7.2	GC	Cap	Messier 30	M30 球状星团	Q13731
+M31	0.7123	41.2688	3.4	GX	And	Andromeda Galaxy	仙女座星系	Q2469
+M32	0.7116	40.8652	8.1	GX	And	Messier 32	M32 矮椭圆星系	Q13724
+M33	1.5641	30.6602	5.7	GX	Tri	Triangulum Galaxy	三角座星系	Q13727
+M34	2.7017	42.7833	5.5	OC	Per	Spiral Cluster	M34 疏散星团	Q13741
+M35	6.1483	24.3333	5.3	OC	Gem	Shoe-Buckle Cluster	M35 疏散星团	Q13743
+M36	5.6025	34.1333	6.3	OC	Aur	Pinwheel Cluster (Auriga)	M36 疏散星团	Q13874
+M37	5.8733	32.5500	6.2	OC	Aur	Salt and Pepper Cluster	M37 疏散星团	Q13878
+M38	5.4783	35.8500	7.4	OC	Aur	Starfish Cluster	海星星团	Q13880
+M39	21.5367	48.4333	4.6	OC	Cyg	Pyramid Cluster	M39 疏散星团	Q13883
+M40	12.3701	58.0829	8.4	OT	UMa	Winnecke 4	M40 双星	Q13889
+M41	6.7667	-20.7333	4.5	OC	CMa	Little Beehive Cluster	M41 疏散星团	Q13893
+M42	5.5881	-5.3911	4.0	NB	Ori	Orion Nebula	猎户座大星云	Q13903
+M43	5.5920	-5.2700	9.0	NB	Ori	De Mairan's Nebula	德迈兰星云	Q13906
+M44	8.6733	19.6667	3.7	OC	Cnc	Beehive Cluster (Praesepe)	蜂巢星团（鬼星团）	Q13908
+M45	3.7900	24.1167	1.6	OC	Tau	Pleiades	昴星团（七姐妹星团）	Q13423
+M46	7.6967	-14.8167	6.0	OC	Pup	Messier 46	M46 疏散星团	Q13913
+M47	7.6100	-14.4833	4.4	OC	Pup	Messier 47	M47 疏散星团	Q13916
+M48	8.2283	-5.7500	5.5	OC	Hya	Messier 48	M48 疏散星团	Q13919
+M49	12.4963	8.0004	8.4	GX	Vir	Messier 49	M49 椭圆星系	Q13954
+M50	7.0450	-8.3333	5.9	OC	Mon	Heart-Shaped Cluster	心形星团	Q13956
+M51	13.4979	47.1953	8.4	GX	CVn	Whirlpool Galaxy	涡状星系	Q13957
+M52	23.4033	61.5833	7.3	OC	Cas	Scorpion Cluster	M52 疏散星团	Q13961
+M53	13.2153	18.1682	7.6	GC	Com	Messier 53	M53 球状星团	Q13964
+M54	18.9176	-30.4799	7.6	GC	Sgr	Messier 54	M54 球状星团	Q13966
+M55	19.6666	-30.9647	6.3	GC	Sgr	Specter Cluster	M55 球状星团	Q13969
+M56	19.2765	30.1835	8.3	GC	Lyr	Messier 56	M56 球状星团	Q13972
+M57	18.8931	33.0292	8.8	PN	Lyr	Ring Nebula	环状星云	Q13975
+M58	12.6288	11.8181	9.7	GX	Vir	Messier 58	M58 棒旋星系	Q13977
+M59	12.7006	11.6469	9.6	GX	Vir	Messier 59	M59 椭圆星系	Q13980
+M60	12.7278	11.5526	8.8	GX	Vir	Messier 60	M60 椭圆星系	Q13983
+M61	12.3653	4.4738	9.7	GX	Vir	Swelling Spiral Galaxy	M61 棒旋星系	Q13986
+M62	17.0202	-30.1124	6.5	GC	Oph	Flickering Globular	M62 球状星团	Q13989
+M63	13.2637	42.0294	8.6	GX	CVn	Sunflower Galaxy	向日葵星系	Q13991
+M64	12.9455	21.6827	8.5	GX	Com	Black Eye Galaxy	黑眼星系	Q13994
+M65	11.3155	13.0922	9.3	GX	Leo	Leo Triplet (M65)	M65 旋涡星系	Q13996
+M66	11.3375	12.9913	8.9	GX	Leo	Leo Triplet (M66)	M66 旋涡星系	Q13999
+M67	8.8567	11.8167	6.1	OC	Cnc	King Cobra Cluster	M67 疏散星团	Q14002
+M68	12.6578	-26.7441	7.8	GC	Hya	Messier 68	M68 球状星团	Q14004
+M69	18.5231	-32.3481	7.6	GC	Sgr	Messier 69	M69 球状星团	Q14006
+M70	18.7202	-32.2921	7.9	GC	Sgr	Messier 70	M70 球状星团	Q14008
+M71	19.8962	18.7792	8.2	GC	Sge	Angelfish Cluster	M71 球状星团	Q14010
+M72	20.8910	-12.5373	9.3	GC	Aqr	Messier 72	M72 球状星团	Q14012
+M73	20.9825	-12.6333	9.0	OT	Aqr	Messier 73	M73 星群	Q14015
+M74	1.6116	15.7836	9.4	GX	Psc	Phantom Galaxy	幻影星系	Q14017
+M75	20.1014	-21.9223	8.5	GC	Sgr	Messier 75	M75 球状星团	Q14019
+M76	1.7055	51.5754	10.1	PN	Per	Little Dumbbell Nebula	小哑铃星云	Q14021
+M77	2.7113	-0.0133	8.9	GX	Cet	Cetus A	鲸鱼座 A 星系	Q14023
+M78	5.7792	0.0500	8.3	NB	Ori	Messier 78	M78 反射星云	Q14025
+M79	5.4029	-24.5243	7.7	GC	Lep	Messier 79	M79 球状星团	Q14027
+M80	16.2840	-22.9761	7.3	GC	Sco	Messier 80	M80 球状星团	Q14029
+M81	9.9259	69.0653	6.9	GX	UMa	Bode's Galaxy	波德星系	Q14024
+M82	9.9312	69.6797	8.4	GX	UMa	Cigar Galaxy	雪茄星系	Q14030
+M83	13.6169	-29.8658	7.5	GX	Hya	Southern Pinwheel Galaxy	南风车星系	Q14032
+M84	12.4177	12.8869	9.1	GX	Vir	Messier 84	M84 透镜星系	Q14034
+M85	12.4234	18.1911	9.1	GX	Com	Messier 85	M85 透镜星系	Q14036
+M86	12.4366	12.9462	8.9	GX	Vir	Messier 86	M86 透镜星系	Q14038
+M87	12.5137	12.3911	8.6	GX	Vir	Virgo A	室女座 A 星系	Q14041
+M88	12.5331	14.4204	9.6	GX	Com	Messier 88	M88 旋涡星系	Q14043
+M89	12.5944	12.5563	9.8	GX	Vir	Messier 89	M89 椭圆星系	Q14045
+M90	12.6138	13.1629	9.5	GX	Vir	Messier 90	M90 旋涡星系	Q14047
+M91	12.5907	14.4963	10.2	GX	Com	Messier 91	M91 棒旋星系	Q14049
+M92	17.2854	43.1359	6.4	GC	Her	Messier 92	M92 球状星团	Q14051
+M93	7.7433	-23.8500	6.0	OC	Pup	Critter Cluster	M93 疏散星团	Q14053
+M94	12.8481	41.1205	8.2	GX	CVn	Cat's Eye Galaxy	猫眼星系	Q14056
+M95	10.7327	11.7037	9.7	GX	Leo	Messier 95	M95 棒旋星系	Q14058
+M96	10.7794	11.8199	9.2	GX	Leo	Messier 96	M96 旋涡星系	Q14060
+M97	11.2466	55.0190	9.9	PN	UMa	Owl Nebula	猫头鹰星云	Q14062
+M98	12.2301	14.9005	10.1	GX	Com	Messier 98	M98 旋涡星系	Q14064
+M99	12.3138	14.4165	9.9	GX	Com	Coma Pinwheel Galaxy	后发座风车星系	Q14066
+M100	12.3820	15.8224	9.3	GX	Com	Mirror Galaxy	M100 旋涡星系	Q14068
+M101	14.0535	54.3488	7.9	GX	UMa	Pinwheel Galaxy	风车星系	Q14070
+M102	15.1082	55.7633	9.9	GX	Dra	Spindle Galaxy	纺锤星系	Q14072
+M103	1.5550	60.6500	7.4	OC	Cas	Messier 103	M103 疏散星团	Q14074
+M104	12.6665	-11.6231	8.0	GX	Vir	Sombrero Galaxy	草帽星系	Q14076
+M105	10.7971	12.5816	9.3	GX	Leo	Messier 105	M105 椭圆星系	Q14078
+M106	12.3160	47.3037	8.4	GX	CVn	Messier 106	M106 旋涡星系	Q14080
+M107	16.5422	-13.0538	7.9	GC	Oph	Crucifix Cluster	M107 球状星团	Q14082
+M108	11.1919	55.6741	10.0	GX	UMa	Surfboard Galaxy	冲浪板星系	Q14084
+M109	11.9600	53.3747	9.8	GX	UMa	Vacuum Cleaner Galaxy	M109 棒旋星系	Q14086
+M110	0.6728	41.6854	8.5	GX	And	Messier 110	M110 矮椭圆星系	Q14088

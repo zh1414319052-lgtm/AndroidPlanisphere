@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2020 Timo Engel
+ * Modified 2026-12-09 by Haoke Community Optimization
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -206,23 +207,28 @@ abstract class PlanetCsv extends Planet
      */
     protected OrbitalElements findClosestOe(GregorianCalendar date)
     {
-        double last_diff = Double.MAX_VALUE;
-        OrbitalElements e = null, last_e = null;
-        Iterator<OrbitalElements> oeIt = mElements.iterator();
-        while (oeIt.hasNext())
+        double targetJd = Astro.julian_date(date);
+        double bestAbsDiff = Double.MAX_VALUE;
+        double bestDiff = 0.0;
+        OrbitalElements best = null;
+        for (OrbitalElements candidate : mElements)
         {
-            e = oeIt.next();
-            double diff = Astro.julian_date(date) - e.JD;
-            if (Math.abs(last_diff) < Math.abs(diff))
+            double diff = targetJd - candidate.JD;
+            double absDiff = Math.abs(diff);
+            if (absDiff < bestAbsDiff)
             {
-                e = last_e;
-                e.dayDiff = last_diff;
+                bestAbsDiff = absDiff;
+                bestDiff = diff;
+                best = candidate;
+            }
+            else
+            {
                 break;
             }
-            last_e = e;
-            last_diff = diff;
         }
-        return new OrbitalElements(e);
+        OrbitalElements result = new OrbitalElements(best);
+        result.dayDiff = bestDiff;
+        return result;
     }
 
     protected void calcHeliocentric(GregorianCalendar date)

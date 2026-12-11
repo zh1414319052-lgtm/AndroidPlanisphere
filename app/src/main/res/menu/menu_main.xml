@@ -2,6 +2,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="org.tengel.planisphere.MainActivity">
+    <item android:id="@+id/action_search"
+          android:orderInCategory="10"
+          android:icon="@drawable/ic_action_search"
+          android:title="@string/action_search"
+          app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_tonight"
+          android:orderInCategory="20"
+          android:icon="@drawable/ic_action_tonight"
+          android:title="@string/action_tonight"
+          app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_time_bar"
+          android:orderInCategory="30"
+          android:icon="@drawable/ic_action_time_bar"
+          android:title="@string/action_time_bar"
+          app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_compass"
+          android:orderInCategory="40"
+          android:icon="@drawable/ic_action_compass"
+          android:title="@string/action_compass"
+          app:showAsAction="ifRoom" />
     <item android:id="@+id/action_display_options"
           android:orderInCategory="100"
           android:title="@string/display_options"
@@ -14,12 +34,6 @@
           android:orderInCategory="100"
           android:title="@string/action_magnitude"
           app:showAsAction="never" />
-    <!--
-    <item android:id="@+id/action_search"
-        android:orderInCategory="100"
-        android:title="@string/action_search"
-        app:showAsAction="never" />
-     -->
     <item android:id="@+id/action_location"
           android:orderInCategory="100"
           android:title="@string/action_location"
@@ -29,11 +43,15 @@
           android:title="@string/action_theme"
           app:showAsAction="never" />
     <item android:id="@+id/action_settings"
-        android:orderInCategory="100"
-        android:title="@string/action_settings"
-        app:showAsAction="never" />
+          android:orderInCategory="100"
+          android:title="@string/action_settings"
+          app:showAsAction="never" />
+    <item android:id="@+id/action_check_updates"
+          android:orderInCategory="100"
+          android:title="@string/action_check_updates"
+          app:showAsAction="never" />
     <item android:id="@+id/action_about"
-        android:orderInCategory="100"
-        android:title="@string/action_about"
-        app:showAsAction="never" />
+          android:orderInCategory="100"
+          android:title="@string/action_about"
+          app:showAsAction="never" />
 </menu>

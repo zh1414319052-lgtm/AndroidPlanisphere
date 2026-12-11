@@ -1,18 +1,55 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdk 34
+    compileSdk 35
     defaultConfig {
-        applicationId "org.tengel.planisphere"
+        applicationId "org.tengel.planisphere.haoke"
         minSdkVersion 21
         targetSdkVersion 35
-        versionCode 16
-        versionName "1.13.1"
+        versionCode 17
+        versionName "1.13.1-haoke.1"
+        buildConfigField "String", "HAOKE_SOFTWARE_ID", '"e29c082721f01c3a"'
+        buildConfigField "String", "HAOKE_UPDATE_CHANNEL", '"qa"'
+        resourceConfigurations += [
+            "en", "zh", "zh-rCN", "zh-rSG", "zh-rTW", "zh-rHK", "zh-rMO",
+            "b+zh+Hans", "b+zh+Hant"
+        ]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("HAOKE_RELEASE_STORE_FILE")
+            def ksAlias = System.getenv("HAOKE_RELEASE_KEY_ALIAS")
+            def ksPass = System.getenv("HAOKE_RELEASE_STORE_PASS")
+            def keyPass = System.getenv("HAOKE_RELEASE_KEY_PASS")
+            if (ksPath && ksAlias && ksPass && keyPass) {
+                storeFile file(ksPath)
+                storePassword ksPass
+                keyAlias ksAlias
+                keyPassword keyPass
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
     buildTypes {
+        debug {
+            buildConfigField "String", "HAOKE_UPDATE_CHANNEL", '"qa"'
+        }
+        qa {
+            initWith debug
+            applicationIdSuffix ".qa"
+            versionNameSuffix "-qa"
+            buildConfigField "String", "HAOKE_UPDATE_CHANNEL", '"qa"'
+            matchingFallbacks = ['debug']
+        }
         release {
             minifyEnabled false
+            buildConfigField "String", "HAOKE_UPDATE_CHANNEL", '"stable"'
+            if (System.getenv("HAOKE_RELEASE_STORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

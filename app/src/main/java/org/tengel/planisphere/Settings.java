@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2020 Timo Engel
+ * Modified 2026-12-09 by Haoke Community Optimization
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -24,6 +25,11 @@ import java.util.HashMap;
 
 public class Settings
 {
+    public static final float MIN_FONT_SCALE = 0.5f;
+    public static final float MAX_FONT_SCALE = 4.0f;
+    public static final float MIN_MAGNITUDE = 0.0f;
+    public static final float MAX_MAGNITUDE = 8.5f;
+
     private static Settings sInstance = null;
     private SharedPreferences mPref;
     private int mStyle;
@@ -39,8 +45,12 @@ public class Settings
     private boolean mSolarNamesEnabled;
     private boolean mStarsEnabled;
     private boolean mStarNamesEnabled;
-    private int mMaxMagnitude;
+    private boolean mDsoEnabled;
+    private boolean mDsoNamesEnabled;
+    private boolean mStarColorsEnabled;
+    private float mMaxMagnitude;
     private boolean mGpsEnabled;
+    private String mFavoriteLocationsJson;
     private float mLatitude;
     private float mLongitude;
     private float mLastGpsLatitude;
@@ -52,6 +62,8 @@ public class Settings
     private float mTextSizeSmall;
     private int mConstLanguage;
     private GregorianCalendar mCurrentTime;
+    private boolean mHasFixedTime;
+    private long mFixedTimeMillis;
     private boolean mToolbarIsVisible = true;
     private boolean mKeepScreenOn;
     private boolean mAutoUpdate;
@@ -82,11 +94,15 @@ public class Settings
         {
             sInstance = new Settings(context);
         }
+        else
+        {
+            sInstance.refreshLocalizedResources(context);
+        }
     }
 
     private Settings(Context context)
     {
-        mPref = context.getSharedPreferences("settings", Context.MODE_PRIVATE);
+        mPref = context.getApplicationContext().getSharedPreferences("settings", Context.MODE_PRIVATE);
         mStyle = mPref.getInt("style", R.style.AppThemeLight);
         mHorizonEnabled = mPref.getBoolean("horizon-enabled", true);
         mEquatorEnabled = mPref.getBoolean("equator-enabled", false);
@@ -100,26 +116,48 @@ public class Settings
         mSolarNamesEnabled = mPref.getBoolean("solarNames-enabled", true);
         mStarsEnabled = mPref.getBoolean("stars-enabled", true);
         mStarNamesEnabled = mPref.getBoolean("starNames-enabled", false);
-        mMaxMagnitude = mPref.getInt("magnitude-max", 6);
+        mDsoEnabled = mPref.getBoolean("dso-enabled", true);
+        mDsoNamesEnabled = mPref.getBoolean("dsoNames-enabled", false);
+        mStarColorsEnabled = mPref.getBoolean("starColors-enabled", true);
+        float legacyMag = (float) mPref.getInt("magnitude-max", 6);
+        mMaxMagnitude = clampFloat(mPref.getFloat("magnitude-max-f", legacyMag),
+                MIN_MAGNITUDE, MAX_MAGNITUDE, 6.0f);
         mGpsEnabled = mPref.getBoolean("gps-enabled", true);
-        mLatitude = mPref.getFloat("latitude", 51.31f);
-        mLongitude = mPref.getFloat("longitude", 9.49f);
-        mLastGpsLatitude = mPref.getFloat("gps-latitude", 51.31f);
-        mLastGpsLongitude = mPref.getFloat("gps-longitude", 9.49f);
+        mFavoriteLocationsJson = mPref.getString("favoriteLocations", "[]");
+        mLatitude = clampFloat(mPref.getFloat("latitude", 51.31f), -90.0f, 90.0f, 51.31f);
+        mLongitude = clampFloat(mPref.getFloat("longitude", 9.49f), -180.0f, 180.0f, 9.49f);
+        mLastGpsLatitude = clampFloat(mPref.getFloat("gps-latitude", 51.31f), -90.0f, 90.0f, 51.31f);
+        mLastGpsLongitude = clampFloat(mPref.getFloat("gps-longitude", 9.49f), -180.0f, 180.0f, 9.49f);
         mConstLanguage = mPref.getInt("constLanguage", LANG_SYSDEFAULT_INTERNAL);
         mKeepScreenOn = mPref.getBoolean("keepScreenOn", false);
         mAutoUpdate = mPref.getBoolean("autoUpdate", true);
+        mHasFixedTime = mPref.getBoolean("hasFixedTime", false);
+        mFixedTimeMillis = mPref.getLong("fixedTimeMillis", 0L);
         mOnlyVisiblePlanets = mPref.getBoolean("onlyVisiblePlanets", false);
-        mFontScale = mPref.getFloat("fontScale", 1.0f);
+        mFontScale = clampFloat(mPref.getFloat("fontScale", 1.0f), MIN_FONT_SCALE, MAX_FONT_SCALE, 1.0f);
         mAdjustTimeVolume = mPref.getBoolean("adjustTimeVolume", false);
-        mViewDirection = mPref.getInt("viewDirection", 0);
+        mViewDirection = normalizeViewDirection(mPref.getInt("viewDirection", 0));
 
-        String storedVersion = mPref.getString("version", "");
-        String currentVersion = BuildConfig.VERSION_NAME;
-        if (!storedVersion.equals(currentVersion))
+        refreshLocalizedResources(context);
+
+        mCurrentTime = new GregorianCalendar();
+        if (!mAutoUpdate && mHasFixedTime)
         {
+            mCurrentTime.setTimeInMillis(mFixedTimeMillis);
         }
+    }
 
+    /**
+     * Refreshes locale-dependent celestial names, active language code, and
+     * scaled dimensions from the currently localized Activity/Context.
+     */
+    public synchronized void refreshLocalizedResources(Context context)
+    {
+        if (context == null)
+        {
+            return;
+        }
+        mTranslations.clear();
         mTranslations.put(Mercury.sName, context.getString(R.string.planet_mercury));
         mTranslations.put(Venus.sName, context.getString(R.string.planet_venus));
         mTranslations.put(Earth.sName, context.getString(R.string.planet_earth));
@@ -131,11 +169,45 @@ public class Settings
         mTranslations.put("Sun", context.getString(R.string.sun));
         mTranslations.put("Moon", context.getString(R.string.moon));
 
-        mLanguage = context.getResources().getConfiguration().locale.getLanguage();
+        mLanguage = AppLocaleHelper.getTargetLanguageCode();
         mTextSize = context.getResources().getDimension(R.dimen.textsize);
         mStarSize = context.getResources().getDimension(R.dimen.starsize);
         mTextSizeSmall = context.getResources().getDimension(R.dimen.textsizeSmall);
-        mCurrentTime = new GregorianCalendar();
+    }
+
+    private static float clampFloat(float value, float min, float max, float fallback)
+    {
+        if (Float.isNaN(value) || Float.isInfinite(value))
+        {
+            return fallback;
+        }
+        if (value < min)
+        {
+            return min;
+        }
+        if (value > max)
+        {
+            return max;
+        }
+        return value;
+    }
+
+    private static int clampInt(int value, int min, int max)
+    {
+        if (value < min)
+        {
+            return min;
+        }
+        if (value > max)
+        {
+            return max;
+        }
+        return value;
+    }
+
+    public static int normalizeViewDirection(int degrees)
+    {
+        return ((degrees % 360) + 360) % 360;
     }
 
     private void store()
@@ -154,8 +226,13 @@ public class Settings
         spe.putBoolean("solarNames-enabled", mSolarNamesEnabled);
         spe.putBoolean("stars-enabled", mStarsEnabled);
         spe.putBoolean("starNames-enabled", mStarNamesEnabled);
-        spe.putInt("magnitude-max", mMaxMagnitude);
+        spe.putBoolean("dso-enabled", mDsoEnabled);
+        spe.putBoolean("dsoNames-enabled", mDsoNamesEnabled);
+        spe.putBoolean("starColors-enabled", mStarColorsEnabled);
+        spe.putInt("magnitude-max", Math.round(mMaxMagnitude));
+        spe.putFloat("magnitude-max-f", mMaxMagnitude);
         spe.putBoolean("gps-enabled", mGpsEnabled);
+        spe.putString("favoriteLocations", mFavoriteLocationsJson);
         spe.putFloat("latitude", mLatitude);
         spe.putFloat("longitude", mLongitude);
         spe.putFloat("gps-latitude", mLastGpsLatitude);
@@ -163,6 +240,8 @@ public class Settings
         spe.putInt("constLanguage", mConstLanguage);
         spe.putBoolean("keepScreenOn", mKeepScreenOn);
         spe.putBoolean("autoUpdate", mAutoUpdate);
+        spe.putBoolean("hasFixedTime", mHasFixedTime);
+        spe.putLong("fixedTimeMillis", mFixedTimeMillis);
         spe.putBoolean("onlyVisiblePlanets", mOnlyVisiblePlanets);
         spe.putFloat("fontScale", mFontScale);
         spe.putBoolean("adjustTimeVolume", mAdjustTimeVolume);
@@ -339,13 +418,73 @@ public class Settings
 
     public int getMaxMagnitude()
     {
+        return Math.round(mMaxMagnitude);
+    }
+
+    public float getMaxMagnitudeFloat()
+    {
         return mMaxMagnitude;
     }
 
     public void setMaxMagnitude(int maxMagnitude)
     {
-        mMaxMagnitude = maxMagnitude;
+        setMaxMagnitudeFloat((float) maxMagnitude);
+    }
+
+    public void setMaxMagnitudeFloat(float maxMagnitude)
+    {
+        mMaxMagnitude = clampFloat(Math.round(maxMagnitude * 10.0f) / 10.0f,
+                MIN_MAGNITUDE, MAX_MAGNITUDE, 6.0f);
         store();
+    }
+
+    public boolean isDsoEnabled()
+    {
+        return mDsoEnabled;
+    }
+
+    public void setDsoEnabled(boolean dsoEnabled)
+    {
+        mDsoEnabled = dsoEnabled;
+        store();
+    }
+
+    public boolean isDsoNamesEnabled()
+    {
+        return mDsoNamesEnabled;
+    }
+
+    public void setDsoNamesEnabled(boolean dsoNamesEnabled)
+    {
+        mDsoNamesEnabled = dsoNamesEnabled;
+        store();
+    }
+
+    public boolean isStarColorsEnabled()
+    {
+        return mStarColorsEnabled;
+    }
+
+    public void setStarColorsEnabled(boolean starColorsEnabled)
+    {
+        mStarColorsEnabled = starColorsEnabled;
+        store();
+    }
+
+    public String getFavoriteLocationsJson()
+    {
+        return mFavoriteLocationsJson;
+    }
+
+    public void setFavoriteLocationsJson(String json)
+    {
+        mFavoriteLocationsJson = json != null ? json : "[]";
+        store();
+    }
+
+    public boolean isChineseUi()
+    {
+        return "zh".equals(mLanguage);
     }
 
     public boolean isGpsEnabled()
@@ -366,7 +505,7 @@ public class Settings
 
     public void setLatitude(float latitude)
     {
-        mLatitude = latitude;
+        mLatitude = clampFloat(latitude, -90.0f, 90.0f, mLatitude);
         store();
     }
 
@@ -377,7 +516,7 @@ public class Settings
 
     public void setLongitude(float longitude)
     {
-        mLongitude = longitude;
+        mLongitude = clampFloat(longitude, -180.0f, 180.0f, mLongitude);
         store();
     }
 
@@ -408,7 +547,8 @@ public class Settings
 
     public String translateName(String s)
     {
-        return mTranslations.get(s);
+        String translated = mTranslations.get(s);
+        return translated != null ? translated : s;
     }
 
     public String getLanguage()
@@ -424,6 +564,24 @@ public class Settings
     public void setCurrentTime(GregorianCalendar currentTime)
     {
         mCurrentTime = currentTime;
+        if (!mAutoUpdate && currentTime != null)
+        {
+            mHasFixedTime = true;
+            mFixedTimeMillis = currentTime.getTimeInMillis();
+            store();
+        }
+    }
+
+    public void setFixedTime(GregorianCalendar fixedTime)
+    {
+        mCurrentTime = fixedTime;
+        mAutoUpdate = false;
+        if (fixedTime != null)
+        {
+            mHasFixedTime = true;
+            mFixedTimeMillis = fixedTime.getTimeInMillis();
+        }
+        store();
     }
 
     public boolean getToolbarIsVisible()
@@ -455,6 +613,15 @@ public class Settings
     public void setAutoUpdate(boolean enabled)
     {
         mAutoUpdate = enabled;
+        if (enabled)
+        {
+            mHasFixedTime = false;
+        }
+        else if (mCurrentTime != null)
+        {
+            mHasFixedTime = true;
+            mFixedTimeMillis = mCurrentTime.getTimeInMillis();
+        }
         store();
     }
 
@@ -481,8 +648,8 @@ public class Settings
 
     public void setLastGpsLatLon(float latitude, float longitude)
     {
-        mLastGpsLatitude = latitude;
-        mLastGpsLongitude = longitude;
+        mLastGpsLatitude = clampFloat(latitude, -90.0f, 90.0f, mLastGpsLatitude);
+        mLastGpsLongitude = clampFloat(longitude, -180.0f, 180.0f, mLastGpsLongitude);
         store();
     }
 
@@ -503,7 +670,7 @@ public class Settings
 
     public void setFontScale(float fontScale)
     {
-        mFontScale = fontScale;
+        mFontScale = clampFloat(fontScale, MIN_FONT_SCALE, MAX_FONT_SCALE, 1.0f);
         store();
     }
 
@@ -551,7 +718,7 @@ public class Settings
 
     public void setViewDirection(int viewDirection)
     {
-        mViewDirection = viewDirection;
+        mViewDirection = normalizeViewDirection(viewDirection);
         store();
     }
 }

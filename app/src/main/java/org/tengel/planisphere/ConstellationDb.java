@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2020 Timo Engel
+ * Modified 2026-12-09 by Haoke Community Optimization
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -138,54 +139,82 @@ public class ConstellationDb
 
     public String getName(String abbr)
     {
-        // 0=Abbrv; 1=Latin; 2=English; 3=German; 4=Chinese; 5=Spanish;
+        // 0=Abbrv; 1=Latin; 2=English; 3=German; 4=Chinese (Simplified); 5=Spanish;
         // 6=Norwegian 7=French 8=Italian 9=Russian 10=system default
         int langIdx = Settings.instance().getConstLanguage();
         if (langIdx == 10)
         {
             String lang = Settings.instance().getLanguage();
-            if (lang.equals("en"))
-            {
-                langIdx = 1;
-            }
-            else if (lang.equals("de"))
-            {
-                langIdx = 3;
-            }
-            else if (lang.equals("zh"))
+            if ("zh".equals(lang))
             {
                 langIdx = 4;
-            }
-            else if (lang.equals("es"))
-            {
-                langIdx = 5;
-            }
-            else if (lang.equals("nb"))
-            {
-                langIdx = 6;
-            }
-            else if (lang.equals("fr"))
-            {
-                langIdx = 7;
-            }
-            else if (lang.equals("it"))
-            {
-                langIdx = 8;
-            }
-            else if (lang.equals("ru"))
-            {
-                langIdx = 9;
             }
             else
             {
                 langIdx = 1;
             }
         }
-        return mNames.get(abbr)[langIdx];
+        String[] entry = mNames.get(abbr);
+        if (entry == null || langIdx < 0 || langIdx >= entry.length)
+        {
+            return abbr != null ? abbr : "";
+        }
+        return entry[langIdx];
     }
 
     public ArrayList<Double[]> getBoundary(String name)
     {
         return mBoundaries.get(name);
+    }
+
+    public String[] getNameRow(String abbr)
+    {
+        return abbr != null ? mNames.get(abbr.toLowerCase(Locale.ROOT)) : null;
+    }
+
+    /**
+     * Computes a spherical unit-vector centroid (RA in hours, Dec in degrees)
+     * for the constellation's stars so Search can center directly on it.
+     */
+    public double[] getConstellationCenterRaDec(String abbr)
+    {
+        if (abbr == null)
+        {
+            return null;
+        }
+        String key = abbr.toLowerCase(Locale.ROOT);
+        double sx = 0.0, sy = 0.0, sz = 0.0;
+        int count = 0;
+        for (Constellation c : mEntries)
+        {
+            if (key.equals(c.mName))
+            {
+                for (Catalog.Entry ce : c.mLine)
+                {
+                    if (ce == null)
+                    {
+                        continue;
+                    }
+                    double raRad = Math.toRadians(ce.rightAscension * 15.0);
+                    double decRad = Math.toRadians(ce.declination);
+                    sx += Math.cos(decRad) * Math.cos(raRad);
+                    sy += Math.cos(decRad) * Math.sin(raRad);
+                    sz += Math.sin(decRad);
+                    count++;
+                }
+            }
+        }
+        if (count == 0)
+        {
+            return null;
+        }
+        double r = Math.sqrt(sx * sx + sy * sy + sz * sz);
+        if (r == 0.0)
+        {
+            return null;
+        }
+        double decDeg = Math.toDegrees(Math.asin(sz / r));
+        double raDeg = (Math.toDegrees(Math.atan2(sy, sx)) + 360.0) % 360.0;
+        return new double[]{raDeg / 15.0, decDeg};
     }
 }

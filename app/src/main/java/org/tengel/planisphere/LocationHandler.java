@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2020 Timo Engel
+ * Modified 2026-12-09 by Haoke Community Optimization
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,10 +22,14 @@ import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.location.Location;
+import android.location.LocationManager;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Toast;
+import java.lang.ref.WeakReference;
 import java.util.GregorianCalendar;
 import java.util.HashMap;
+import java.util.List;
 import androidx.core.content.ContextCompat;
 
 enum GpsStatus {UNKNOWN, NO_PERMISSION, DISABLED, WAITING, RECEIVED}
@@ -33,7 +38,7 @@ public class LocationHandler
 {
     private static LocationHandler sInstance = null;
     private LocationListener mLocListener = null;
-    private android.location.LocationManager mLocManager = null;
+    private LocationManager mLocManager = null;
     private double mLatitude;
     private double mLongitude;
     private boolean mIsGpsPosition;
@@ -60,17 +65,33 @@ public class LocationHandler
         else if (sInstance == null)
         {
             sInstance = new LocationHandler();
-            sInstance.mStatusStrings.put(GpsStatus.UNKNOWN,
-                                         mainActivity.getString(R.string.gps_status_unknown));
-            sInstance.mStatusStrings.put(GpsStatus.NO_PERMISSION,
-                                         mainActivity.getString(R.string.gps_status_nopermission));
-            sInstance.mStatusStrings.put(GpsStatus.DISABLED,
-                                         mainActivity.getString(R.string.gps_status_disabled));
-            sInstance.mStatusStrings.put(GpsStatus.WAITING,
-                                         mainActivity.getString(R.string.gps_status_waiting));
-            sInstance.mStatusStrings.put(GpsStatus.RECEIVED,
-                                         mainActivity.getString(R.string.gps_status_received));
         }
+        sInstance.refreshLocalizedStrings(mainActivity);
+    }
+
+    public synchronized void refreshLocalizedStrings(Context context)
+    {
+        if (context == null)
+        {
+            return;
+        }
+        mStatusStrings.put(GpsStatus.UNKNOWN, context.getString(R.string.gps_status_unknown));
+        mStatusStrings.put(GpsStatus.NO_PERMISSION, context.getString(R.string.gps_status_nopermission));
+        mStatusStrings.put(GpsStatus.DISABLED, context.getString(R.string.gps_status_disabled));
+        mStatusStrings.put(GpsStatus.WAITING, context.getString(R.string.gps_status_waiting));
+        mStatusStrings.put(GpsStatus.RECEIVED, context.getString(R.string.gps_status_received));
+    }
+
+    public static boolean hasLocationPermission(Context context)
+    {
+        if (context == null)
+        {
+            return false;
+        }
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED
+                || ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
     }
 
     private LocationHandler()
@@ -81,50 +102,112 @@ public class LocationHandler
         mLongitude = Settings.instance().getLongitude();
     }
 
+    private String selectProvider(LocationManager manager, boolean hasFine)
+    {
+        if (manager == null)
+        {
+            return null;
+        }
+        List<String> providers = manager.getAllProviders();
+        if (hasFine && providers.contains(LocationManager.GPS_PROVIDER)
+                && manager.isProviderEnabled(LocationManager.GPS_PROVIDER))
+        {
+            return LocationManager.GPS_PROVIDER;
+        }
+        if (providers.contains(LocationManager.NETWORK_PROVIDER)
+                && manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER))
+        {
+            return LocationManager.NETWORK_PROVIDER;
+        }
+        if (hasFine && providers.contains(LocationManager.GPS_PROVIDER))
+        {
+            return LocationManager.GPS_PROVIDER;
+        }
+        if (providers.contains(LocationManager.PASSIVE_PROVIDER))
+        {
+            return LocationManager.PASSIVE_PROVIDER;
+        }
+        return null;
+    }
+
     public void enableGps(MainActivity context, boolean isRestart)
     {
         mLatitude = Settings.instance().getLastGpsLatitude();
         mLongitude = Settings.instance().getLastGpsLongitude();
         mIsGpsPosition = false;
         boolean showInfo = mStartUp || isRestart;
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED)
+
+        boolean hasFine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+        boolean hasCoarse = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+
+        if (!hasFine && !hasCoarse)
         {
+            pauseGps();
             mStatus = GpsStatus.NO_PERMISSION;
             if (showInfo)
             {
-                Toast toast = Toast.makeText(context, R.string.gps_no_permission,
-                                             Toast.LENGTH_LONG);
-                toast.show();
+                Toast.makeText(context, R.string.gps_no_permission, Toast.LENGTH_LONG).show();
             }
             mStartUp = false;
             return;
         }
 
-        mLocManager = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-        boolean isGpsEnabled = mLocManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
-        if (!isGpsEnabled)
+        mLocManager = (LocationManager) context.getApplicationContext().getSystemService(Context.LOCATION_SERVICE);
+        if (mLocManager == null)
         {
             mStatus = GpsStatus.DISABLED;
             if (showInfo)
             {
-                Toast toast = Toast.makeText(context, R.string.gps_disabled, Toast.LENGTH_LONG);
-                toast.show();
+                Toast.makeText(context, R.string.gps_disabled, Toast.LENGTH_LONG).show();
+            }
+            mStartUp = false;
+            return;
+        }
+
+        String provider = selectProvider(mLocManager, hasFine);
+        boolean providerEnabled = false;
+        try
+        {
+            providerEnabled = provider != null && mLocManager.isProviderEnabled(provider);
+        }
+        catch (IllegalArgumentException | SecurityException e)
+        {
+            Log.w(MainActivity.LOG_TAG, "Unable to query location provider: " + e.getMessage());
+        }
+
+        if (!providerEnabled)
+        {
+            mStatus = GpsStatus.DISABLED;
+            if (showInfo)
+            {
+                Toast.makeText(context, R.string.gps_disabled, Toast.LENGTH_LONG).show();
             }
         }
-        if (mLocListener == null)
+
+        pauseGps();
+        Location loc = null;
+        if (provider != null)
         {
-            mLocListener = new LocationListener(context);
-            mLocManager.requestLocationUpdates(android.location.LocationManager.GPS_PROVIDER,
-                                               1200000, 10000, mLocListener);
-        }                                      //20 min, 10 km
-        Location loc = mLocManager.getLastKnownLocation(android.location.LocationManager.GPS_PROVIDER);
+            try
+            {
+                mLocListener = new LocationListener(context);
+                mLocManager.requestLocationUpdates(provider, 1200000, 10000, mLocListener);
+                loc = mLocManager.getLastKnownLocation(provider);
+            }
+            catch (SecurityException | IllegalArgumentException e)
+            {
+                Log.w(MainActivity.LOG_TAG, "Failed to start location updates: " + e.getMessage());
+                mLocListener = null;
+            }
+        }
+
         if (loc != null)
         {
             if (showInfo)
             {
-                Toast toast = Toast.makeText(context, R.string.gps_received, Toast.LENGTH_LONG);
-                toast.show();
+                Toast.makeText(context, R.string.gps_received, Toast.LENGTH_LONG).show();
             }
             mLatitude = loc.getLatitude();
             mLongitude = loc.getLongitude();
@@ -134,14 +217,12 @@ public class LocationHandler
             Settings.instance().setLastGpsLatLon((float) mLatitude, (float) mLongitude);
             context.update();
         }
-        else if (isGpsEnabled)
+        else if (providerEnabled)
         {
             mStatus = GpsStatus.WAITING;
             if (showInfo)
             {
-                Toast toast = Toast.makeText(context, R.string.gps_waiting,
-                                             Toast.LENGTH_LONG);
-                toast.show();
+                Toast.makeText(context, R.string.gps_waiting, Toast.LENGTH_LONG).show();
             }
         }
         mStartUp = false;
@@ -149,16 +230,23 @@ public class LocationHandler
 
     public void pauseGps()
     {
-        if (mLocListener != null)
+        if (mLocListener != null && mLocManager != null)
         {
-            mLocManager.removeUpdates(mLocListener);
+            try
+            {
+                mLocManager.removeUpdates(mLocListener);
+            }
+            catch (SecurityException | IllegalArgumentException e)
+            {
+                Log.w(MainActivity.LOG_TAG, "Failed to remove location updates: " + e.getMessage());
+            }
         }
+        mLocListener = null;
     }
 
     public void disableGps(double settingsLatitude, double settingsLongitude)
     {
         pauseGps();
-        mLocListener = null;
         mLatitude = settingsLatitude;
         mLongitude = settingsLongitude;
         mIsGpsPosition = false;
@@ -183,7 +271,8 @@ public class LocationHandler
 
     public String getStatus()
     {
-        return mStatusStrings.get(mStatus);
+        String s = mStatusStrings.get(mStatus);
+        return s != null ? s : "-";
     }
 
     public String getGpsTimestamp()
@@ -202,21 +291,24 @@ public class LocationHandler
 
     class LocationListener implements android.location.LocationListener
     {
-        private MainActivity mMainActivity;
+        private final WeakReference<MainActivity> mMainActivityRef;
 
         public LocationListener(MainActivity mainActivity)
         {
-            mMainActivity = mainActivity;
+            mMainActivityRef = new WeakReference<>(mainActivity);
         }
 
         @Override
         public void onLocationChanged(Location location)
         {
-            if (mMainActivity.isRunning() && mStatus != GpsStatus.RECEIVED)
+            if (location == null)
             {
-                Toast toast = Toast.makeText(mMainActivity, R.string.gps_received_new,
-                        Toast.LENGTH_LONG);
-                toast.show();
+                return;
+            }
+            MainActivity activity = mMainActivityRef.get();
+            if (activity != null && activity.isRunning() && mStatus != GpsStatus.RECEIVED)
+            {
+                Toast.makeText(activity, R.string.gps_received_new, Toast.LENGTH_LONG).show();
             }
             mLatitude = location.getLatitude();
             mLongitude = location.getLongitude();
@@ -224,7 +316,10 @@ public class LocationHandler
             Settings.instance().setLastGpsLatLon((float) mLatitude, (float) mLongitude);
             mIsGpsPosition = true;
             mStatus = GpsStatus.RECEIVED;
-            mMainActivity.update();
+            if (activity != null && !activity.isFinishing() && !activity.isDestroyed())
+            {
+                activity.update();
+            }
         }
 
         @Override
@@ -235,11 +330,19 @@ public class LocationHandler
         @Override
         public void onProviderEnabled(String provider)
         {
+            if (mStatus == GpsStatus.DISABLED)
+            {
+                mStatus = GpsStatus.WAITING;
+            }
         }
 
         @Override
         public void onProviderDisabled(String provider)
         {
+            if (mStatus != GpsStatus.RECEIVED)
+            {
+                mStatus = GpsStatus.DISABLED;
+            }
         }
     }
 }

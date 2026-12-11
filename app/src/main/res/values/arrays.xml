@@ -2,22 +2,25 @@
 <resources>
     <string-array name="themes">
         <item>@string/theme_light</item>
-        <item>@string/theme_dark</item>>
-        <item>@string/theme_night</item>>
+        <item>@string/theme_dark</item>
+        <item>@string/theme_night</item>
     </string-array>
     <string-array name="display_options">
         <item>@string/horizon</item>
-        <item>@string/equator</item>>
-        <item>@string/ecliptic</item>>
+        <item>@string/equator</item>
+        <item>@string/ecliptic</item>
         <item>@string/azimuthal_grid</item>
         <item>@string/equatorial_grid</item>
         <item>@string/constellation_lines</item>
         <item>@string/constellation_boundaries</item>
         <item>@string/constellation_names</item>
         <item>@string/solar_system</item>
-        <item>@string/solar_names</item>>
+        <item>@string/solar_names</item>
         <item>@string/stars</item>
         <item>@string/starNames</item>
+        <item>@string/star_colors</item>
+        <item>@string/dso_messier</item>
+        <item>@string/dso_names</item>
     </string-array>
     <string-array name="const_language">
         <item>@string/lang_abr</item>

@@ -283,4 +283,20 @@ public class AstroTest
         double i = Astro.calcPhase(delta, r, R);
         assertEquals(87, i, 0.1);
     }
+
+    @Test
+    public void testBezelScreenAnglesMatchSkyProjection()
+    {
+        // Facing South (mRotate=0): North=top (180), East=left (270), South=bottom (0), West=right (90)
+        assertEquals(180, DrawArea.bezelScreenAngleDeg(0, 0));
+        assertEquals(270, DrawArea.bezelScreenAngleDeg(90, 0));
+        assertEquals(0,   DrawArea.bezelScreenAngleDeg(180, 0));
+        assertEquals(90,  DrawArea.bezelScreenAngleDeg(270, 0));
+        // Facing East (mRotate=90): East (bearing 90) moves to bottom (0)
+        assertEquals(0,   DrawArea.bezelScreenAngleDeg(90, 90));
+        assertEquals(180, DrawArea.bezelScreenAngleDeg(270, 90));
+        // Facing North (mRotate=180): North (bearing 0) moves to bottom (0)
+        assertEquals(0,   DrawArea.bezelScreenAngleDeg(0, 180));
+        assertEquals(90,  DrawArea.bezelScreenAngleDeg(90, 180));
+    }
 }
